@@ -7,10 +7,15 @@ authors = [
     { name = "Lorenzo Tarquini", email = "56188806+lorenzotarquini@users.noreply.github.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "openai>=3.60.0",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
+    "pyyaml>=6.0.4",
+]
 
 [project.scripts]
-council = "council:main"
+council = "council.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.11.7,<0.12.0"]

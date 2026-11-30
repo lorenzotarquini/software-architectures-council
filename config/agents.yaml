@@ -1,0 +1,16 @@
+providers:
+  groq:
+    base_url: https://api.groq.com/openai/v1
+    api_key_env: GROQ_API_KEY
+  google:
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+    api_key_env: GEMINI_API_KEY
+
+agents:
+  - { id: guardian,   provider: groq, model: qwen/qwen3.8-27b, stance: guardian }
+  - { id: pragmatist, provider: groq, model: openai/gpt-oss-20b, stance: pragmatist }
+  - { id: skeptic,    provider: google, model: gemini-3.5-flash-lite, stance: skeptic }
+
+chair: { provider: groq, model: openai/gpt-oss-20b }
+
+debate: { max_rounds: 1, temperature: 0.3 }
